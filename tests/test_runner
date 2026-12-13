@@ -1,0 +1,14 @@
+import unittest
+
+from core.server import AsyncServer
+from protocols.http.handler import HTTPRequestHandler
+
+
+class TestServerRunner(unittest.TestCase):
+
+    def test_server_starts(self):
+        handler = HTTPRequestHandler()
+        server = AsyncServer('127.0.0.1', 8000, handler)
+        server.start()
+        # Add more tests as necessary
+        server.stop()
